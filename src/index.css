@@ -1,13 +1,57 @@
+/* Custom Styles for Patel Grocery */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
 body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.transition-all {
+  transition: all 0.3s ease;
+}
+
+.transition-opacity {
+  transition: opacity 0.3s ease;
+}
+
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+.product-card:hover .product-overlay {
+  opacity: 1 !important;
+}
+
+/* Dark mode specific adjustments */
+[data-bs-theme='dark'] .bg-body-tertiary {
+  background-color: #2b3035 !important;
+}
+
+[data-bs-theme='dark'] .card {
+  border-color: #495057;
+}
+
+/* Custom banner gradient */
+.hero-banner {
+  background: linear-gradient(135deg, rgba(13,110,253,0.1) 0%, rgba(25,135,84,0.1) 100%);
+  border-radius: 1rem;
+}
+
+[data-bs-theme='dark'] .hero-banner {
+  background: linear-gradient(135deg, rgba(13,110,253,0.2) 0%, rgba(25,135,84,0.2) 100%);
 }
